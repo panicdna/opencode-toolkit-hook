@@ -35,16 +35,22 @@ mkdir -p ~/.config/opencode/plugin
 cp .opencode/plugin/guardrail.ts ~/.config/opencode/plugin/
 ```
 
-## Note for the Agent Factory marketplace
+## Registering in the Agent Factory marketplace
 
-The Agent Factory marketplace's `hook` component kind is **Claude-specific** — it
-detects `hooks/hooks.json` and installs into the Claude runtime only. There is no
-OpenCode-hook component kind, and OpenCode plugins (`.opencode/plugin/*.ts`) are
-not a detected kind. So registering **this** repo is expected to be rejected as
-`not_a_skill_repo`: it is a **parity / negative test vector** proving that native
-OpenCode plugins are not mis-detected as Claude hooks. The Claude-format hook
-vector that *does* register is
-[`claude-toolkit-hook`](https://github.com/panicdna/claude-toolkit-hook).
+The marketplace detects native OpenCode plugins as the **`opencode_plugin`**
+component kind: any `.opencode/plugin/*.ts` (or bare `plugin/*.ts`) module is
+registered, one component per file, with the name derived from the filename. It
+is the OpenCode sibling of Claude's `hook` kind — both are gated by the same
+`PLUGIN_COMPONENT_HOOK_ENABLED` toggle, since OpenCode implements hooks *inside*
+a plugin. Install uses the OpenCode marketplace CLI, e.g.:
+
+```bash
+bunx opencode-marketplace@latest install panicdna/opencode-toolkit-hook
+```
+
+The Claude-format counterpart is
+[`claude-toolkit-hook`](https://github.com/panicdna/claude-toolkit-hook), which
+registers as the `hook` kind (`hooks/hooks.json`).
 
 ## License
 
